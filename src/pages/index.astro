@@ -1,0 +1,44 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { supabase } from '../lib/supabase';
+import ProductCard from '../components/ui/ProductCard';
+
+const { data: products, error } = await supabase.from('products').select('*');
+---
+
+<Layout products={products ?? []}>
+  <div class="max-w-7xl mx-auto px-4 py-8">
+    <div class="flex items-center justify-between mb-8">
+      <div>
+        <h1 class="text-3xl font-bold m-0" style="color: var(--oneui-text-primary);">Productos</h1>
+        <p class="mt-1 text-sm" style="color: var(--oneui-text-secondary);">
+          {products ? `${products.length} producto${products.length !== 1 ? 's' : ''} disponible${products.length !== 1 ? 's' : ''}` : 'Cargando...'}
+        </p>
+      </div>
+    </div>
+
+    {error && (
+      <div class="rounded-2xl p-4 mb-6 text-sm" style="background: #fef2f2; color: #dc2626; border: 1px solid #fecaca;">
+        Error cargando productos: {error.message}
+      </div>
+    )}
+
+    {products && products.length > 0 ? (
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        {products.map((product) => (
+          <ProductCard product={product} client:load />
+        ))}
+      </div>
+    ) : (
+      !error && (
+        <div class="rounded-2xl p-8 text-center" style="background: var(--oneui-surface); border: 1px solid var(--oneui-border);">
+          <div class="text-4xl mb-4">📦</div>
+          <p class="font-medium m-0" style="color: var(--oneui-text-primary);">No hay productos disponibles</p>
+          <p class="text-sm mt-1" style="color: var(--oneui-text-secondary);">
+            Verifica que la tabla 'products' tenga datos en Supabase.
+          </p>
+        </div>
+      )
+    )}
+  </div>
+</Layout>
