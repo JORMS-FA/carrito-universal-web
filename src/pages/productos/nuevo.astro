@@ -1,0 +1,17 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ProductForm from '../../components/product/ProductForm';
+---
+
+<Layout title="Añadir producto - Carrito Universal">
+  <div class="max-w-3xl mx-auto px-4 py-8">
+    <div class="mb-8">
+      <h1 class="text-3xl font-bold m-0" style="color: var(--oneui-text-primary);">Añadir producto</h1>
+      <p class="mt-1 text-sm" style="color: var(--oneui-text-secondary);">
+        Agrega un nuevo producto a tu lista
+      </p>
+    </div>
+
+    <ProductForm client:load />
+  </div>
+</Layout>

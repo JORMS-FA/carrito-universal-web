@@ -8,6 +8,8 @@ interface UIState {
   setCartDrawerOpen: (open: boolean) => void;
   user: User | null;
   setUser: (user: User | null) => void;
+  guestMode: boolean;
+  setGuestMode: (val: boolean) => void;
 }
 
 export const useUIStore = create<UIState>((set) => ({
@@ -17,4 +19,6 @@ export const useUIStore = create<UIState>((set) => ({
   setCartDrawerOpen: (open) => set({ cartDrawerOpen: open }),
   user: null,
   setUser: (user) => set({ user }),
+  guestMode: false,
+  setGuestMode: (val) => set({ guestMode: val }),
 }));

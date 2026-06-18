@@ -8,7 +8,7 @@ import ThemeToggle from '../ui/ThemeToggle';
 export default function Header() {
   const items = useCartStore((s) => s.items);
   const cartCount = items.reduce((sum, i) => sum + i.quantity, 0);
-  const { user, setUser, setAuthModalOpen, setCartDrawerOpen } = useUIStore();
+  const { user, setUser, setAuthModalOpen, setCartDrawerOpen, guestMode, setGuestMode } = useUIStore();
 
   useEffect(() => {
     supabase.auth.getUser().then(({ data: { user } }) => setUser(user));
@@ -21,6 +21,10 @@ export default function Header() {
   const handleLogout = async () => {
     await signOut();
     setUser(null);
+  };
+
+  const handleExitGuest = () => {
+    setGuestMode(false);
   };
 
   return (
@@ -37,6 +41,9 @@ export default function Header() {
             </a>
             <a href="/" className="hover:opacity-80 transition-opacity no-underline" style={{ color: 'var(--oneui-text-secondary)' }}>
               Productos
+            </a>
+            <a href="/productos/nuevo" className="hover:opacity-80 transition-opacity no-underline" style={{ color: 'var(--oneui-text-secondary)' }}>
+              + Nuevo
             </a>
           </nav>
         </div>
@@ -69,6 +76,29 @@ export default function Header() {
                 onClick={handleLogout}
                 className="text-sm px-3 py-1.5 rounded-lg border border-[var(--oneui-border)] hover:bg-[var(--oneui-surface-variant)] transition-colors"
                 style={{ color: 'var(--oneui-text-primary)' }}
+              >
+                Salir
+              </button>
+            </div>
+          ) : guestMode ? (
+            <div className="flex items-center gap-3">
+              <span
+                className="text-xs px-2 py-1 rounded-full font-medium"
+                style={{ background: 'var(--oneui-primary)', color: 'white', opacity: 0.8 }}
+              >
+                Modo invitado
+              </span>
+              <button
+                onClick={() => setAuthModalOpen(true)}
+                className="text-sm px-3 py-1.5 rounded-lg border border-[var(--oneui-border)] hover:bg-[var(--oneui-surface-variant)] transition-colors"
+                style={{ color: 'var(--oneui-text-primary)' }}
+              >
+                Iniciar sesión
+              </button>
+              <button
+                onClick={handleExitGuest}
+                className="text-sm px-3 py-1.5 rounded-lg border border-[var(--oneui-border)] hover:bg-[var(--oneui-surface-variant)] transition-colors"
+                style={{ color: 'var(--oneui-text-secondary)' }}
               >
                 Salir
               </button>

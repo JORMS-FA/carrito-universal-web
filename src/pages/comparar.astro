@@ -1,0 +1,13 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CompareTool from '../components/compare/CompareTool.tsx';
+---
+<Layout title="Comparar Productos - Carrito Universal" description="Compara productos lado a lado con ayuda de IA">
+  <div class="max-w-7xl mx-auto px-4 py-8">
+    <div class="mb-8">
+      <h1 class="text-3xl font-bold m-0" style="color: var(--oneui-text-primary);">Comparar Productos</h1>
+      <p class="mt-2 m-0" style="color: var(--oneui-text-secondary);">Selecciona productos de una misma categoría para compararlos lado a lado</p>
+    </div>
+    <CompareTool client:load />
+  </div>
+</Layout>

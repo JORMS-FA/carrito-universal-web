@@ -1,0 +1,9 @@
+---
+export const prerender = false;
+import Layout from '../../layouts/Layout.astro';
+import ProductDetail from '../../components/product/ProductDetail';
+---
+
+<Layout title="Producto - Carrito Universal">
+  <ProductDetail client:load id={Astro.params.id!} />
+</Layout>
